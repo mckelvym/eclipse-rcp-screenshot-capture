@@ -1,0 +1,5 @@
+.DS_Store
+.idea
+*~
+/mckelvym.capture/bin/
+/mckelvym.capture/lib/
