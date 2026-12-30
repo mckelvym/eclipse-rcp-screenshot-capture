@@ -151,7 +151,7 @@ public class CropRegionWindow
 			public void handleEvent(final Event event)
 			{
 				rescale();
-				m_ImageCanvas.notifyListeners(SWT.Paint, null);
+				m_ImageCanvas.redraw();
 			}
 		});
 
@@ -165,7 +165,7 @@ public class CropRegionWindow
 			public void paintControl(final PaintEvent e)
 			{
 				rescale();
-				final GC gc = new GC(m_ImageCanvas);
+				final GC gc = e.gc;
 				gc.drawImage(m_ScaledImage, 0, 0);
 				if (m_MouseStart != null && m_MouseHover != null)
 				{
@@ -174,7 +174,6 @@ public class CropRegionWindow
 							m_MouseHover.x - m_MouseStart.x, m_MouseHover.y
 									- m_MouseStart.y);
 				}
-				gc.dispose();
 			}
 		});
 
@@ -187,7 +186,7 @@ public class CropRegionWindow
 			public void mouseMove(final MouseEvent e)
 			{
 				m_MouseHover = new Point(e.x, e.y);
-				m_ImageCanvas.notifyListeners(SWT.Paint, null);
+				m_ImageCanvas.redraw();
 			}
 		});
 
@@ -204,7 +203,7 @@ public class CropRegionWindow
 				{
 					m_MouseStart = new Point(e.x, e.y);
 				}
-				m_ImageCanvas.notifyListeners(SWT.Paint, null);
+				m_ImageCanvas.redraw();
 			}
 
 			@Override
@@ -216,7 +215,7 @@ public class CropRegionWindow
 					saveFromRect(m_MouseStart, m_MouseEnd);
 					m_MouseStart = m_MouseEnd = null;
 				}
-				m_ImageCanvas.notifyListeners(SWT.Paint, null);
+				m_ImageCanvas.redraw();
 			}
 		});
 	}

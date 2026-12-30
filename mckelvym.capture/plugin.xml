@@ -125,22 +125,5 @@
             name="Capture Preferences">
       </page>
    </extension>
-   <extension
-         point="org.eclipse.ui.perspectiveExtensions">
-      <perspectiveExtension
-            targetID="*">
-         <view
-               closeable="false"
-               id="mckelvym.capture.view"
-               minimized="false"
-               moveable="false"
-               relationship="stack"
-               relative="org.eclipse.ui.editorss"
-               showTitle="false"
-               standalone="true"
-               visible="true">
-         </view>
-      </perspectiveExtension>
-   </extension>
 
 </plugin>

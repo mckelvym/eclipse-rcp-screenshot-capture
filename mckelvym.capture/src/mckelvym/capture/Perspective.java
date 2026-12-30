@@ -15,6 +15,8 @@ public class Perspective implements IPerspectiveFactory
 	public void createInitialLayout(final IPageLayout p_Layout)
 	{
 		p_Layout.setEditorAreaVisible(false);
+		p_Layout.addStandaloneView(View.ID, false, IPageLayout.LEFT, 1.0f,
+				p_Layout.getEditorArea());
 		p_Layout.setFixed(true);
 	}
 }
